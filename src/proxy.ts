@@ -354,8 +354,9 @@ export const config = {
      * Coincide con todas las rutas de solicitud excepto las que comienzan con:
      * - _next/static (archivos estaticos)
      * - _next/image (archivos de optimizacion de imagen)
-     * - favicon.ico (archivo favicon)
+     * - favicon.ico / favicon2.ico (archivos favicon)
+     * - otras imágenes estáticas
      */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|favicon2.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
   ],
 };
