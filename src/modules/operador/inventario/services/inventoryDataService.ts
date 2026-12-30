@@ -3,6 +3,7 @@
  * Incluye funcionalidades y consultas optimizadas para las tareas del operador.
  */
 
+import { getDiasParaVencer } from '@/lib/dateUtils';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type {
   InventarioItem,
@@ -613,13 +614,6 @@ const mapInventarioRowToDomainWithOperatorInfo = (
     necesita_atencion: necesitaAtencion,
     stock_status: stockStatus
   };
-};
-
-const getDiasParaVencer = (fechaCaducidad: string): number => {
-  const hoy = new Date();
-  const fechaVence = new Date(fechaCaducidad);
-  const diferencia = fechaVence.getTime() - hoy.getTime();
-  return Math.ceil(diferencia / (1000 * 3600 * 24));
 };
 
 const getStockStatus = (cantidad: number): 'bajo' | 'normal' | 'alto' => {

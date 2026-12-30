@@ -1,4 +1,4 @@
-import { format, parseISO, formatDistanceToNow } from 'date-fns';
+import { differenceInCalendarDays, format, parseISO, formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { formatInTimeZone, toZonedTime } from 'date-fns-tz';
 
@@ -91,7 +91,11 @@ export function formatDateTime(date: string | Date | null | undefined): string {
  * Formatea una fecha de manera larga (ej: "15 de enero de 2024")
  */
 export function formatLongDate(date: string | Date | null | undefined): string {
-  return formatDateInUserTimezone(date, "d 'de' MMMM 'de' yyyy");
+  const pattern = "d 'de' MMMM 'de' yyyy";
+  if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return formatLocalDate(date, pattern);
+  }
+  return formatDateInUserTimezone(date, pattern);
 }
 
 /**
@@ -169,4 +173,9 @@ export function formatForDateInput(date: Date | string | null | undefined): stri
     console.error('Error formateando fecha para input:', error);
     return '';
   }
+}
+
+// La fecha de caducidad es un día del calendario local, no un instante UTC.
+export function getDiasParaVencer(fechaCaducidad: string): number {
+  return differenceInCalendarDays(parseISO(fechaCaducidad), new Date());
 }
