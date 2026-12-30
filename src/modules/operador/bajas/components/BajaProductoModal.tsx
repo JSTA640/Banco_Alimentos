@@ -6,6 +6,7 @@
 'use client';
 
 import { useState } from 'react';
+import { formatShortDate, getDiasParaVencer } from '@/lib/dateUtils';
 import { X, AlertTriangle, Package, Calendar, FileText } from 'lucide-react';
 import type { InventarioItem } from '@/modules/operador/inventario/types';
 import type { MotivoBaja } from '@/modules/operador/bajas/types';
@@ -103,7 +104,7 @@ export default function BajaProductoModal({
 
   const cantidadMaxima = item.cantidad_disponible;
   const estaVencido = item.producto.fecha_caducidad 
-    ? new Date(item.producto.fecha_caducidad) < new Date()
+    ? getDiasParaVencer(item.producto.fecha_caducidad) < 0
     : false;
 
   return (
@@ -145,7 +146,7 @@ export default function BajaProductoModal({
                     <Calendar className="w-4 h-4" />
                     <span className="font-medium">Vencimiento:</span>
                     <span className={estaVencido ? 'text-red-600 font-semibold' : ''}>
-                      {new Date(item.producto.fecha_caducidad).toLocaleDateString('es-ES')}
+                      {formatShortDate(item.producto.fecha_caducidad)}
                       {estaVencido && ' (VENCIDO)'}
                     </span>
                   </div>

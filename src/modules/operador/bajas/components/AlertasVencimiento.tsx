@@ -6,6 +6,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { formatShortDate } from '@/lib/dateUtils';
 import { AlertTriangle, Calendar, Package, TrendingDown, X, RefreshCw } from 'lucide-react';
 import type { AlertaVencimiento, AlertasVencimientoResponse } from '@/modules/operador/bajas/types';
 
@@ -285,7 +286,7 @@ export default function AlertasVencimiento({
                         <div className="flex items-center space-x-2">
                           <Calendar className="w-4 h-4" />
                           <span>
-                            Vence: {new Date(alerta.fecha_caducidad).toLocaleDateString('es-ES')}
+                            Vence: {formatShortDate(alerta.fecha_caducidad)}
                             {alerta.prioridad !== 'vencido' && ` (${alerta.dias_para_vencer} días)`}
                           </span>
                         </div>
